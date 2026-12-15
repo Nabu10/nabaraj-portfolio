@@ -14,10 +14,7 @@
       script.src = src;
       script.async = false;
       script.onload = resolve;
-      script.onerror = function () {
-        console.warn("Portfolio module unavailable:", src);
-        resolve();
-      };
+      script.onerror = resolve;
       document.body.appendChild(script);
     });
   }
