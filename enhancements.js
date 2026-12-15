@@ -212,13 +212,14 @@ document.addEventListener("DOMContentLoaded", function () {
       '<h2>From business problem to production-ready systems.</h2>',
       '<p class="architecture-lead">A practical view of how I contribute across user experiences, APIs, backend services, event-driven workflows, data integration, testing, and production delivery.</p>',
       '</div>',
-      '<div class="architecture-tech" aria-label="Core technologies">',
-      '<span>Java &amp; Spring Boot</span><span>Kafka &amp; RabbitMQ</span><span>React</span><span>REST &amp; GraphQL</span><span>AWS &amp; Kubernetes</span><span>AI-assisted engineering</span>',
+      '<div class="architecture-tech" aria-label="Technologies across these case studies">',
+      '<span>Java 17</span><span>Spring Boot</span><span>HTML · CSS · JavaScript</span><span>REST · GraphQL</span><span>Kafka · RabbitMQ</span><span>SQLite</span><span>AWS · Docker · Kubernetes</span><span>AI-assisted engineering</span>',
       '</div>',
       '<div class="case-study-shell">',
-      '<div class="case-study-tabs" role="tablist" aria-label="Professional case studies">',
+      '<div class="case-study-tabs" role="tablist" aria-label="Engineering case studies">',
       '<button class="case-study-tab is-active" id="case-tab-wells" type="button" role="tab" aria-selected="true" aria-controls="case-study-panel" data-case="wells">Wells Fargo <span>Customer Risk Platform</span></button>',
       '<button class="case-study-tab" id="case-tab-visa" type="button" role="tab" aria-selected="false" aria-controls="case-study-panel" data-case="visa" tabindex="-1">Visa <span>Payment Disputes</span></button>',
+      '<button class="case-study-tab" id="case-tab-tradingwise" type="button" role="tab" aria-selected="false" aria-controls="case-study-panel" data-case="tradingwise" tabindex="-1">TradingWise <span>Independent Product</span></button>',
       '</div>',
       '<div class="case-study-layout" id="case-study-panel" role="tabpanel" aria-labelledby="case-tab-wells" tabindex="0">',
       '<div class="case-study-main" id="case-study-content"></div>',
@@ -233,7 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="lifecycle-step"><span>04</span><strong>Verify</strong><small>Test behavior, integrations, and quality.</small></div>',
       '<div class="lifecycle-step"><span>05</span><strong>Release &amp; observe</strong><small>Deploy, monitor, and improve reliability.</small></div>',
       '</div>',
-      '<p class="architecture-disclaimer">Illustrative architecture. System details are generalized to respect employer confidentiality.</p>'
+      '<p class="architecture-disclaimer">Employer case studies are illustrative and generalized. TradingWise details describe an independent product and its public-facing capabilities.</p>'
     ].join("");
 
     const studies = {
@@ -260,6 +261,33 @@ document.addEventListener("DOMContentLoaded", function () {
         workflowTool: "Claude Code",
         workflowSteps: ["Explore", "Implement", "Test", "Review"],
         workflowNote: "Used as a development assistant for implementation, debugging, test generation, and code-review support. Engineering decisions and final validation remain human-led."
+      },
+      tradingwise: {
+        company: "TradingWise",
+        context: "INDEPENDENT PRODUCT",
+        badge: "Live beta",
+        title: "A full-stack product for trade planning",
+        description: "An independently built application for equities and options cost-recovery planning, position sizing, scenario analysis, and saved trading plans. The live beta is available at tradingwise.dev.",
+        stack: ["Java 17", "Java HTTP Server", "HTML", "CSS", "JavaScript", "SQLite", "Maven", "JUnit 5", "Docker", "GitHub Actions", "Finnhub", "OpenAI / Anthropic", "Stripe", "Resend"],
+        stages: [
+          { label: "01 / EXPERIENCE", title: "Web application", detail: "Interactive product UI", notes: ["Stock and options calculators", "Position, plan, and dashboard pages"], tech: "HTML · CSS · JavaScript" },
+          { label: "02 / API LAYER", title: "Java HTTP server", detail: "Application endpoints", notes: ["Serves static product pages", "Handles calculator and account APIs"], tech: "Java 17 · HTTP Server" },
+          { label: "03 / CALCULATION", title: "Deterministic engine", detail: "Financial calculations", notes: ["Cost-recovery and scale-out math", "Risk-based position sizing with conservative rounding"], tech: "BigDecimal · Java" },
+          { label: "04 / PLANNING", title: "Scenarios & plans", detail: "Turn inputs into a plan", notes: ["Scenario tables and price checkpoints", "Structured multi-leg plans with Java validation"], tech: "Scenario & plan engine" },
+          { label: "05 / PERSISTENCE", title: "Saved workspace", detail: "User-specific data", notes: ["Accounts, positions, plans, and alerts", "Persistent local database"], tech: "SQLite · JDBC" },
+          { label: "06 / INTEGRATIONS", title: "Connect & deliver", detail: "Optional external services", notes: ["Market quotes and AI explanations", "Billing, email, Docker, and automated tests"], tech: "Maven · JUnit 5 · Docker · CI" }
+        ],
+        contributions: [
+          "Designed and built the stock and options cost-recovery calculators, including contract-multiplier handling for options.",
+          "Implemented risk-based position sizing; share quantities round down so calculated risk stays within the specified budget.",
+          "Built saved positions, scenario tables, multi-leg trading plans, portfolio views, and configurable price/plan monitoring.",
+          "Added AI scenario explanations and natural-language plan parsing while keeping calculations and validation in Java.",
+          "Integrated optional quote and LLM providers, subscription billing, and email services through server-side configuration."
+        ],
+        workflowTitle: "Java computes; AI explains",
+        workflowTool: "Engineering principle",
+        workflowSteps: ["Input", "Compute", "Explain", "Validate"],
+        workflowNote: "Java calculates scenario values first. Optional OpenAI or Anthropic models explain those facts in plain language; NumberGuard checks generated numbers against the computed fact set. Natural-language plans are parsed into structured intent, validated by Java, and shown for user review before saving."
       },
       visa: {
         company: "Visa",
@@ -315,9 +343,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
       contentPanel.innerHTML =
         '<div class="case-heading">' +
-          '<div><p class="case-eyebrow">' + study.company + ' / PROFESSIONAL EXPERIENCE</p>' +
+          '<div><p class="case-eyebrow">' + study.company + ' / ' + (study.context || "PROFESSIONAL EXPERIENCE") + '</p>' +
           '<h3>' + study.title + '</h3><p class="case-description">' + study.description + '</p></div>' +
-          '<span class="case-study-badge">Case study</span>' +
+          '<span class="case-study-badge">' + (study.badge || "Case study") + '</span>' +
         '</div>' +
         '<div class="case-stack" aria-label="Technologies used">' + tags + '</div>' +
         '<div class="case-workflow-grid">' + stages + '</div>';
@@ -363,6 +391,13 @@ document.addEventListener("DOMContentLoaded", function () {
     activateTab(tabs[0]);
     projects.after(section);
     activateIfVisible(section);
+
+    document.querySelectorAll("[data-case-link]").forEach(link => {
+      link.addEventListener("click", () => {
+        const target = tabs.find(tab => tab.dataset.case === link.dataset.caseLink);
+        if (target) activateTab(target);
+      });
+    });
 
     const navLinks = document.querySelector(".nav-links");
     if (navLinks && !navLinks.querySelector('a[href="#architecture"]')) {
