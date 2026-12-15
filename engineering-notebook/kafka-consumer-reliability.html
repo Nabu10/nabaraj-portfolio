@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing reliable Kafka consumers | Nabaraj Kandel — Engineering Notebook</title>
+  <meta name="description" content="Practical guidance for Kafka delivery semantics, idempotency, retries, ordering, and observability.">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <header class="note-header">
+    <div class="note-header-inner">
+      <a class="note-brand" href="../index.html">NABARAJ<span>.</span>DEV</a>
+      <nav class="note-nav" aria-label="Article navigation">
+        <a href="../index.html">Portfolio</a>
+        <a href="index.html">Notebook</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="note-wrap">
+    <div class="note-breadcrumb"><a href="../index.html">Portfolio</a> / <a href="index.html">Engineering Notebook</a> / Designing reliable Kafka consumers</div>
+    <p class="note-kicker">DISTRIBUTED SYSTEMS / KAFKA</p>
+<h1 class="note-title">Designing reliable Kafka consumers.</h1>
+<p class="note-deck">High throughput is useful only when a system can recover from duplicates, slow dependencies, and failed processing. Consumer reliability starts by making delivery semantics and business guarantees explicit.</p>
+<div class="note-meta"><span class="note-tag">Kafka</span><span class="note-tag">Java</span><span class="note-tag">Idempotency</span><span class="note-tag">Operations</span></div>
+<div class="note-callout"><strong>Core idea:</strong> a Kafka offset is a transport checkpoint. It is not proof that the business operation happened exactly once.</div>
+<section class="note-content">
+<h2>1. Choose the delivery contract first</h2>
+<p>Kafka consumers commonly operate with at-least-once delivery: a message can be processed again when a consumer fails before its progress is committed. This is often a good trade because reprocessing is preferable to silently losing a business event, but the application must be designed to tolerate duplicates.</p>
+<p>Write down the actual business requirement. Is it acceptable to process the same notification twice? Can an account update be repeated safely? Does an event need ordering relative to other events for the same customer or order? These answers shape the partition key, persistence model, and retry strategy.</p>
+<h2>2. Make the business operation idempotent</h2>
+<p>An idempotent operation can be repeated without changing the final result after the first successful application. A common approach is to assign each event a stable ID and persist that ID alongside the business change, protected by a unique constraint. The deduplication record and business effect should commit in the same local transaction.</p>
+<pre><code>// Illustrative Java-style pseudocode
+@Transactional
+public void handle(OrderEvent event) {
+    boolean firstDelivery = processedEvents.insertIfAbsent(event.id());
+
+    if (!firstDelivery) {
+        return; // this event has already been applied
+    }
+
+    orderService.apply(event);
+}</code></pre>
+<p>The example is intentionally simplified. The important property is atomicity between recording the event as processed and applying the state change. If those operations commit separately, a crash between them can still create a lost or duplicated effect.</p>
+<h2>3. Separate retryable failures from permanent failures</h2>
+<p>A timeout from a downstream service may be transient. A malformed message or a business validation failure may be permanent. Treating both the same creates noisy retry loops and delays good traffic.</p>
+<ul>
+<li><strong>Bound retries:</strong> use backoff and a retry limit so an unhealthy dependency does not hold a partition indefinitely.</li>
+<li><strong>Preserve context:</strong> keep the original event ID, key, failure reason, and attempt metadata.</li>
+<li><strong>Use a dead-letter path deliberately:</strong> make failed-message ownership, inspection, replay, and retention explicit.</li>
+<li><strong>Protect ordering:</strong> moving a failed event aside can allow later events for the same key to proceed; decide whether that is valid for the business process.</li>
+</ul>
+<h2>4. Understand partitioning and concurrency</h2>
+<p>Kafka ordering is guaranteed within a partition, not across the entire topic. A key such as an account or order identifier can keep related events together, but a skewed key can create a hot partition. More consumers do not automatically increase parallelism beyond the number of partitions assigned to the consumer group.</p>
+<div class="note-diagram"><span>Producer</span><span>Partition by key</span><span>Consumer group</span><span>Idempotent handler</span></div>
+<p>Batch size, polling limits, concurrency, and downstream connection pools should be tuned together. Increasing consumer concurrency while the database is already saturated can increase queueing rather than improve throughput.</p>
+<h2>5. Monitor the whole processing path</h2>
+<p>Consumer lag is useful, but it is not the whole story. Track the age of the oldest unprocessed message, processing latency, retry counts, dead-letter volume, rebalance frequency, and downstream saturation. A consumer can have low lag while individual business operations are failing slowly.</p>
+<h2>6. Publish database changes safely</h2>
+<p>When a service commits a database change and then publishes an event, a process crash between those actions can leave the database and event stream inconsistent. The transactional outbox pattern stores the intended event in the same database transaction as the business change; a separate publisher sends it to Kafka and marks it delivered. The consumer still needs idempotency because publishing and delivery can be repeated.</p>
+<h2>Practical review checklist</h2>
+<ul>
+<li>Is the event ID stable and unique?</li>
+<li>Is the chosen key aligned with the required ordering boundary?</li>
+<li>Can the handler safely receive a duplicate?</li>
+<li>Are retries bounded and distinguish transient from permanent failures?</li>
+<li>Can a failed event be inspected and replayed safely?</li>
+<li>Do dashboards show lag, message age, processing latency, retries, and downstream saturation?</li>
+</ul>
+<p class="note-boundary">Experience connection: my work has included Kafka publishing and event-driven integration in enterprise financial-services workflows. This note presents general reliability patterns and is not a description of any employer's internal Kafka implementation.</p>
+</section>
+    <nav class="note-next" aria-label="More engineering notes">
+      <a href="index.html">← Previous note</a>
+      <a href="java-modernization.html">Next note →</a>
+    </nav>
+  </main>
+  <footer class="note-footer">Nabaraj Kandel · Engineering Notebook · <a href="../index.html">Back to portfolio</a></footer>
+</body>
+</html>
