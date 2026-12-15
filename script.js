@@ -75,9 +75,9 @@ document.addEventListener("DOMContentLoaded", function () {
           <p class="skill-group-label">06 / AI & Agents</p>
           <h3 class="skill-group-title">AI & Agent Engineering</h3>
           <p>
-            LLM-enabled workflows, multi-agent orchestration, tool-assisted
-            development, human approval gates, retries, and auditability.
-            Hands-on work includes OpenAI, Claude Code, Cursor, and GitHub Copilot.
+            LLM-enabled workflows, AI coding assistants, workflow automation,
+            prompt design, and responsible AI-assisted development. Hands-on
+            tools include OpenAI, Claude Code, Cursor, and GitHub Copilot.
           </p>
         </div>
 
