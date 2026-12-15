@@ -37,11 +37,9 @@
 #contact .contact-box{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
 #contact .contact-box .btn{min-width:125px}
 
-/* AI focus */
-#skills .skill-group:nth-child(4){position:relative}
-#skills .skill-group:nth-child(4) .skill-group-title{margin-bottom:10px}
-#skills .skill-group:nth-child(4) p:last-child:after{content:"  •  AI & LLMs • AI Agents • OpenAI • Claude • Grok";color:#b9c6dc}
-#skills .skill-group:nth-child(4) .skill-group-label:after{content:" + AI";color:#9fc1ff}
+/* AI capabilities are a distinct sixth skill group, not part of frontend development. */
+#skills .skill-group:nth-child(6){background:linear-gradient(135deg,rgba(37,99,235,.07),transparent)}
+#skills .skill-group:nth-child(6) .skill-group-label{color:#93b4ff}
 
 /* Personal interests */
 #about .personal-interests{margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
@@ -68,3 +66,39 @@
 #certificates .beyond-tech .certificate-card h3{font-size:17px}
 
 @media(max-width:800px){#skills .skills-v2{grid-template-columns:1fr}#skills .skill-group:nth-child(odd){border-right:0}#experience .experience-v2{padding-left:25px}#experience .experience-dot{left:-25px}#experience .experience-company{font-size:22px}#projects .projects-v2{grid-template-columns:1fr;gap:26px}#projects .project-feature{padding:25px}#projects .project-feature h3{font-size:29px}#projects .project-side{padding:0;border-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:24px}#contact .contact-box{align-items:stretch}#contact .contact-box .btn{width:100%;justify-content:center}#certificates .certificate-card{grid-template-columns:1fr;gap:16px;padding:24px 0}#certificates .certificate-thumb{max-width:520px}#certificates .certificate-actions .btn{width:auto}}
+
+
+/* Portfolio refresh: project cards + architecture showcase */
+#projects .projects-v3{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:22px}
+#projects .project-ai{background:linear-gradient(135deg,rgba(37,99,235,.17),rgba(255,255,255,.035));border-color:rgba(96,165,250,.28)}
+#projects .project-ai h3{max-width:650px}
+#projects .project-note{margin-top:14px!important;color:#8394b2!important;font-size:12px;line-height:1.7}
+#projects .project-side .project-meta{margin:18px 0}
+#projects .project-side .project-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#projects .project-side .project-small-link{margin-top:0}
+#architecture .architecture-heading{max-width:800px}
+#architecture .architecture-heading h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.8px;margin-bottom:12px}
+#architecture .architecture-lead{color:#aebbd2;line-height:1.8;max-width:760px}
+#architecture .architecture-panel{margin-top:26px;padding:26px;border:1px solid rgba(255,255,255,.11);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:0 18px 50px rgba(0,0,0,.16)}
+#architecture .architecture-flow{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:8px;align-items:stretch}
+#architecture .architecture-step{min-width:0;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(4,10,20,.38);display:flex;flex-direction:column;gap:7px}
+#architecture .architecture-step span{font-size:10px;font-weight:700;letter-spacing:1.3px;color:#83aaf3}
+#architecture .architecture-step strong{color:#edf3ff;font-size:15px}
+#architecture .architecture-step small{color:#96a6c0;font-size:12px;line-height:1.5}
+#architecture .architecture-step-emphasis{border-color:rgba(96,165,250,.32);background:rgba(37,99,235,.09)}
+#architecture .architecture-step-approval{border-color:rgba(45,212,191,.25)}
+#architecture .architecture-step-approval span{color:#6ee7d2}
+#architecture .architecture-arrow{display:grid;place-items:center;color:#7894c4;font-size:18px}
+#architecture .architecture-principles{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#architecture .architecture-principles span{font-size:11px;color:#bdcbe0;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025)}
+@media(max-width:900px){
+  #projects .projects-v3{grid-template-columns:1fr}
+  #projects .project-side{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:24px 0 0}
+  #architecture .architecture-flow{grid-template-columns:1fr}
+  #architecture .architecture-arrow{transform:rotate(90deg);min-height:20px}
+  #architecture .architecture-panel{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
