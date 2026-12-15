@@ -102,3 +102,82 @@
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Interactive employer case studies */
+#architecture .architecture-heading{max-width:900px}
+#architecture .architecture-heading h2{font-size:clamp(30px,4vw,45px);line-height:1.13;letter-spacing:-1.2px}
+#architecture .architecture-heading h2{background:linear-gradient(100deg,#f1f5ff 20%,#83b9ff 62%,#b69aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#architecture .architecture-tech{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 24px}
+#architecture .architecture-tech span,.case-stack-tag{font-size:11px;color:#c5d5ee;padding:8px 12px;border:1px solid rgba(120,164,235,.25);border-radius:999px;background:rgba(36,72,130,.12)}
+#architecture .case-study-shell{border:1px solid rgba(100,154,235,.24);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,rgba(8,19,39,.92),rgba(7,14,28,.93));box-shadow:0 22px 65px rgba(0,0,0,.2)}
+#architecture .case-study-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.018)}
+#architecture .case-study-tab{appearance:none;display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.025);color:#b9c9e1;font:inherit;font-size:13px;text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+#architecture .case-study-tab span{color:#7f91ad;font-size:11px}
+#architecture .case-study-tab:hover{border-color:rgba(104,164,255,.5);transform:translateY(-1px)}
+#architecture .case-study-tab.is-active{background:linear-gradient(120deg,rgba(37,99,235,.28),rgba(37,99,235,.09));border-color:rgba(96,165,250,.72);color:#f2f6ff;box-shadow:inset 0 -2px 0 #3b82f6}
+#architecture .case-study-tab.is-active span{color:#c0d5fa}
+#architecture .case-study-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr);gap:16px;padding:16px;align-items:start}
+#architecture .case-study-main{min-width:0}
+#architecture .case-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:8px 4px 18px}
+#architecture .case-eyebrow,.case-aside-kicker{margin:0 0 7px;color:#75aaff;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+#architecture .case-heading h3{margin:0 0 7px;color:#f0f5ff;font-size:clamp(21px,2.2vw,28px);letter-spacing:-.5px}
+#architecture .case-description{max-width:680px;margin:0;color:#aebed5;font-size:13px;line-height:1.7}
+#architecture .case-study-badge{flex:none;border:1px solid rgba(45,212,191,.35);background:rgba(16,185,129,.09);color:#81ead3;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.4px}
+#architecture .case-stack{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}
+#architecture .case-stack-tag{padding:5px 9px;font-size:10px;background:rgba(255,255,255,.025)}
+#architecture .case-workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#architecture .case-stage{min-width:0;position:relative;padding:15px 13px 13px;border:1px solid rgba(116,157,221,.24);border-radius:13px;background:linear-gradient(155deg,rgba(16,34,63,.82),rgba(8,19,37,.8));display:flex;flex-direction:column;min-height:205px}
+#architecture .case-stage:nth-child(3n+2){border-color:rgba(45,212,191,.28)}
+#architecture .case-stage:nth-child(3n){border-color:rgba(167,139,250,.3)}
+#architecture .case-stage-label{color:#8bb7fb;font-size:9px;font-weight:700;letter-spacing:1.2px}
+#architecture .case-stage h4{margin:8px 0 3px;color:#eef4ff;font-size:14px;line-height:1.3}
+#architecture .case-stage-detail{margin:0 0 8px;color:#78d9d0;font-size:10px}
+#architecture .case-stage ul{margin:0 0 12px;padding-left:14px;color:#aebed5;font-size:10px;line-height:1.55}
+#architecture .case-stage li{padding-left:2px;margin:2px 0}
+#architecture .case-stage-tech{margin-top:auto;align-self:flex-start;padding:5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.1);color:#bbd1f1;font-size:9px;background:rgba(255,255,255,.035)}
+#architecture .case-study-aside{display:grid;gap:12px;min-width:0}
+#architecture .case-aside-card{padding:17px 16px;border:1px solid rgba(104,155,230,.24);border-radius:14px;background:linear-gradient(150deg,rgba(17,34,62,.76),rgba(7,17,34,.86))}
+#architecture .case-aside-card h4{margin:0 0 13px;color:#edf4ff;font-size:17px}
+#architecture .contribution-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+#architecture .contribution-list li{position:relative;padding-left:23px;color:#b8c8de;font-size:11px;line-height:1.6}
+#architecture .contribution-list li:before{content:"✓";position:absolute;left:0;top:0;width:15px;height:15px;display:grid;place-items:center;border-radius:50%;background:rgba(16,185,129,.16);color:#6ee7bd;font-size:10px;font-weight:800}
+#architecture .ai-workflow-card{border-color:rgba(139,92,246,.3);background:linear-gradient(145deg,rgba(45,28,85,.28),rgba(7,17,34,.9))}
+#architecture .ai-workflow-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#architecture .ai-workflow-heading h4{margin-bottom:12px}
+#architecture .ai-spark{font-size:23px;color:#c4a7ff}
+#architecture .workflow-steps{display:flex;align-items:center;gap:5px}
+#architecture .workflow-step{flex:1;min-width:0;display:flex;align-items:center;flex-direction:column;gap:5px;padding:10px 5px;border:1px solid rgba(139,92,246,.28);border-radius:10px;background:rgba(25,23,55,.45)}
+#architecture .workflow-step span{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:rgba(99,102,241,.23);color:#d4c4ff;font-size:10px}
+#architecture .workflow-step strong{color:#e3eaff;font-size:9px}
+#architecture .workflow-arrow{color:#91b7fc;font-size:13px}
+#architecture .ai-workflow-note{margin:12px 0 0;color:#a9bad2;font-size:10px;line-height:1.65}
+#architecture .engineering-lifecycle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px;padding:16px;border:1px solid rgba(100,154,235,.2);border-radius:17px;background:rgba(9,20,39,.55)}
+#architecture .lifecycle-intro{grid-column:1/-1;padding:0 2px 9px;border-bottom:1px solid rgba(255,255,255,.09)}
+#architecture .lifecycle-intro h3{margin:0 0 5px;color:#eaf1ff;font-size:18px}
+#architecture .lifecycle-intro p:last-child{margin:0;color:#8fa2be;font-size:11px}
+#architecture .lifecycle-step{padding:12px 10px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:6px}
+#architecture .lifecycle-step span{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#2563eb,#6d5ce7);color:#fff;font-size:10px;font-weight:700}
+#architecture .lifecycle-step strong{color:#e7efff;font-size:11px}
+#architecture .lifecycle-step small{color:#98a9c2;font-size:10px;line-height:1.5}
+#architecture .architecture-disclaimer{margin:12px 0 0;color:#7486a3;font-size:10px;text-align:center;font-style:italic}
+#architecture button:focus-visible{outline:2px solid #8bb7ff;outline-offset:3px}
+@media(max-width:1050px){
+  #architecture .case-study-layout{grid-template-columns:1fr}
+  #architecture .case-study-aside{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #architecture .engineering-lifecycle{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #architecture .case-study-tabs{display:grid;grid-template-columns:1fr}
+  #architecture .case-study-tab{width:100%;justify-content:flex-start}
+  #architecture .case-workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #architecture .case-study-aside{grid-template-columns:1fr}
+  #architecture .engineering-lifecycle{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #architecture .case-heading{flex-direction:column}
+}
+@media(max-width:430px){
+  #architecture .case-workflow-grid{grid-template-columns:1fr}
+  #architecture .workflow-steps{gap:3px}
+  #architecture .workflow-step{padding:8px 3px}
+  #architecture .workflow-step strong{font-size:8px}
+}
