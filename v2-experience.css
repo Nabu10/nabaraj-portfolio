@@ -181,3 +181,15 @@
   #architecture .workflow-step{padding:8px 3px}
   #architecture .workflow-step strong{font-size:8px}
 }
+
+
+/* TradingWise case-study tab */
+#architecture .case-study-tab[data-case="tradingwise"].is-active{
+  background:linear-gradient(120deg,rgba(13,148,136,.24),rgba(16,185,129,.08));
+  border-color:rgba(45,212,191,.66);
+  box-shadow:inset 0 -2px 0 #14b8a6;
+}
+#architecture .case-study-tab[data-case="tradingwise"].is-active span{color:#a7f3e7}
+#architecture .case-study-tab[data-case="tradingwise"]:not(.is-active) span{color:#75b8ad}
+#architecture .case-stage:nth-child(3n+1){border-color:rgba(96,165,250,.3)}
+#architecture .case-study-tab[data-case="tradingwise"]:focus-visible{outline-color:#5eead4}
