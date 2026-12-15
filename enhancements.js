@@ -213,10 +213,10 @@ document.addEventListener("DOMContentLoaded", function () {
       '<p class="architecture-lead">A practical view of how I contribute across user experiences, APIs, backend services, event-driven workflows, data integration, testing, and production delivery.</p>',
       '</div>',
       '<div class="architecture-tech" aria-label="Technologies across these case studies">',
-      '<span>Java 17</span><span>Spring Boot</span><span>HTML · CSS · JavaScript</span><span>Kafka · RabbitMQ</span><span>SQLite</span><span>Docker · Kubernetes</span><span>AI-assisted engineering</span>',
+      '<span>Java 17</span><span>Spring Boot</span><span>HTML · CSS · JavaScript</span><span>REST · GraphQL</span><span>Kafka · RabbitMQ</span><span>SQLite</span><span>AWS · Docker · Kubernetes</span><span>AI-assisted engineering</span>',
       '</div>',
       '<div class="case-study-shell">',
-      '<div class="case-study-tabs" role="tablist" aria-label="Professional case studies">',
+      '<div class="case-study-tabs" role="tablist" aria-label="Engineering case studies">',
       '<button class="case-study-tab is-active" id="case-tab-wells" type="button" role="tab" aria-selected="true" aria-controls="case-study-panel" data-case="wells">Wells Fargo <span>Customer Risk Platform</span></button>',
       '<button class="case-study-tab" id="case-tab-visa" type="button" role="tab" aria-selected="false" aria-controls="case-study-panel" data-case="visa" tabindex="-1">Visa <span>Payment Disputes</span></button>',
       '<button class="case-study-tab" id="case-tab-tradingwise" type="button" role="tab" aria-selected="false" aria-controls="case-study-panel" data-case="tradingwise" tabindex="-1">TradingWise <span>Independent Product</span></button>',
@@ -265,9 +265,9 @@ document.addEventListener("DOMContentLoaded", function () {
       tradingwise: {
         company: "TradingWise",
         context: "INDEPENDENT PRODUCT",
-        badge: "Live product",
+        badge: "Live beta",
         title: "A full-stack product for trade planning",
-        description: "An independently built application for equities and options cost-recovery planning, position sizing, scenario analysis, and saved trading plans. The live product is available at tradingwise.dev.",
+        description: "An independently built application for equities and options cost-recovery planning, position sizing, scenario analysis, and saved trading plans. The live beta is available at tradingwise.dev.",
         stack: ["Java 17", "Java HTTP Server", "HTML", "CSS", "JavaScript", "SQLite", "Maven", "JUnit 5", "Docker", "GitHub Actions", "Finnhub", "OpenAI / Anthropic", "Stripe", "Resend"],
         stages: [
           { label: "01 / EXPERIENCE", title: "Web application", detail: "Interactive product UI", notes: ["Stock and options calculators", "Position, plan, and dashboard pages"], tech: "HTML · CSS · JavaScript" },
@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
           { label: "03 / CALCULATION", title: "Deterministic engine", detail: "Financial calculations", notes: ["Cost-recovery and scale-out math", "Risk-based position sizing with conservative rounding"], tech: "BigDecimal · Java" },
           { label: "04 / PLANNING", title: "Scenarios & plans", detail: "Turn inputs into a plan", notes: ["Scenario tables and price checkpoints", "Structured multi-leg plans with Java validation"], tech: "Scenario & plan engine" },
           { label: "05 / PERSISTENCE", title: "Saved workspace", detail: "User-specific data", notes: ["Accounts, positions, plans, and alerts", "Persistent local database"], tech: "SQLite · JDBC" },
-          { label: "06 / INTEGRATIONS", title: "Connect & deliver", detail: "Optional external services", notes: ["Market quotes and AI explanations", "Billing, email, Docker, and automated tests"], tech: "Finnhub · LLMs · Stripe · Resend" }
+          { label: "06 / INTEGRATIONS", title: "Connect & deliver", detail: "Optional external services", notes: ["Market quotes and AI explanations", "Billing, email, Docker, and automated tests"], tech: "Maven · JUnit 5 · Docker · CI" }
         ],
         contributions: [
           "Designed and built the stock and options cost-recovery calculators, including contract-multiplier handling for options.",
