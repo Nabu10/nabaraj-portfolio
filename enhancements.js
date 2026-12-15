@@ -206,25 +206,25 @@ document.addEventListener("DOMContentLoaded", function () {
     section.innerHTML = `
       <div class="architecture-heading">
         <p class="section-kicker">ENGINEERING ARCHITECTURE</p>
-        <h2>How the agentic engineering platform works.</h2>
-        <p class="architecture-lead">A requirement moves through a dependency-aware workflow: specialized agents collaborate on the change, automated checks provide feedback, and a person stays in control of the final approval.</p>
+        <h2>A service is more than its endpoint.</h2>
+        <p class="architecture-lead">Reliable systems connect API contracts, business logic, asynchronous messaging, persistence, and observability. This is the end-to-end engineering view I bring to backend platform work.</p>
       </div>
       <div class="architecture-panel">
         <div class="architecture-flow" role="list" aria-label="Agentic engineering workflow">
-          <div class="architecture-step" role="listitem"><span>01 / INPUT</span><strong>Requirement</strong><small>Request and acceptance criteria</small></div>
+          <div class="architecture-step" role="listitem"><span>01 / REQUEST</span><strong>Client</strong><small>Application or service request</small></div>
           <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step" role="listitem"><span>02 / CONTROL</span><strong>Orchestrator</strong><small>Stateful workflow coordinator</small></div>
+          <div class="architecture-step" role="listitem"><span>02 / EDGE</span><strong>API boundary</strong><small>Contracts, validation, security</small></div>
           <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step" role="listitem"><span>03 / PLAN</span><strong>Task graph</strong><small>Dependencies and parallel work</small></div>
+          <div class="architecture-step" role="listitem"><span>03 / CORE</span><strong>Service layer</strong><small>Business rules and integration</small></div>
           <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step architecture-step-emphasis" role="listitem"><span>04 / EXECUTE</span><strong>Seven agents</strong><small>Requirements, plan, design, code, test, review, docs</small></div>
+          <div class="architecture-step architecture-step-emphasis" role="listitem"><span>04 / ASYNC</span><strong>Event stream</strong><small>Kafka, RabbitMQ, decoupled workflows</small></div>
           <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step" role="listitem"><span>05 / VERIFY</span><strong>Quality checks</strong><small>Tests, review, bounded retries</small></div>
+          <div class="architecture-step" role="listitem"><span>05 / DATA</span><strong>Persistence</strong><small>Relational, document, and cache stores</small></div>
           <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step architecture-step-approval" role="listitem"><span>06 / HUMAN GATE</span><strong>Approve or reject</strong><small>Merge after approval; rollback on rejection</small></div>
+          <div class="architecture-step architecture-step-approval" role="listitem"><span>06 / OPERATE</span><strong>Observe & deliver</strong><small>CI/CD, logs, metrics, tracing</small></div>
         </div>
         <div class="architecture-principles" aria-label="Engineering principles">
-          <span>Isolated workspaces</span><span>Audit trail</span><span>Parallel execution</span><span>Bounded retries</span><span>Human approval</span>
+          <span>API contracts</span><span>Resilience</span><span>Idempotency</span><span>Observability</span><span>Automated delivery</span>
         </div>
       </div>`;
     projects.after(section);
