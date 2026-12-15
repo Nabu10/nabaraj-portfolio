@@ -30,8 +30,8 @@ document.addEventListener("DOMContentLoaded", function () {
           <p class="skill-group-label">01 / Backend</p>
           <h3 class="skill-group-title">Backend Engineering</h3>
           <p>
-            Java, Spring Boot, Spring Cloud, REST APIs, GraphQL, and WebFlux
-            for reliable service development.
+            Java (8, 11, 17, and 21), Spring Boot, Spring Cloud, Spring WebFlux,
+            REST APIs, and GraphQL for reliable service development.
           </p>
         </div>
 
@@ -39,8 +39,8 @@ document.addEventListener("DOMContentLoaded", function () {
           <p class="skill-group-label">02 / Distributed Systems</p>
           <h3 class="skill-group-title">Distributed Systems</h3>
           <p>
-            Microservices, Kafka, RabbitMQ, event-driven workflows,
-            API integration, and service-to-service communication.
+            Microservices, Kafka, RabbitMQ, API Gateway integration, asynchronous
+            messaging, and event-driven service communication.
           </p>
         </div>
 
@@ -48,8 +48,8 @@ document.addEventListener("DOMContentLoaded", function () {
           <p class="skill-group-label">03 / Cloud & Delivery</p>
           <h3 class="skill-group-title">Cloud & Delivery</h3>
           <p>
-            AWS, Docker, Kubernetes, Jenkins, GitHub Actions, OpenShift,
-            CI/CD, and production deployment workflows.
+            AWS, Docker, Kubernetes, OpenShift, Jenkins, GitHub Actions, Harness,
+            and CI/CD workflows for shipping production services.
           </p>
         </div>
 
@@ -66,17 +66,18 @@ document.addEventListener("DOMContentLoaded", function () {
           <p class="skill-group-label">05 / Data & Quality</p>
           <h3 class="skill-group-title">Data & Quality</h3>
           <p>
-            PostgreSQL, MongoDB, Redis, JUnit, Mockito, SonarQube,
-            ELK, Splunk, and Prometheus.
+            PostgreSQL, MySQL, SQL Server, MongoDB, Cassandra, Redis, Elasticsearch,
+            JUnit, Mockito, SonarQube, ELK, Splunk, Prometheus, and Grafana.
           </p>
         </div>
 
         <div class="skill-group">
-          <p class="skill-group-label">06 / AI</p>
-          <h3 class="skill-group-title">AI & Emerging Technology</h3>
+          <p class="skill-group-label">06 / AI & Agents</p>
+          <h3 class="skill-group-title">AI & Agent Engineering</h3>
           <p>
-            LLMs, AI agents, OpenAI, Claude, Grok, and AI-assisted development
-            for exploring new ways to build useful products.
+            LLM-enabled workflows, multi-agent orchestration, tool-assisted
+            development, human approval gates, retries, and auditability.
+            Hands-on work includes OpenAI, Claude Code, Cursor, and GitHub Copilot.
           </p>
         </div>
 
@@ -161,8 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           <ul>
             <li>
-              Built Spring Boot microservices consumed by React frontends,
-              exposing REST and GraphQL APIs for enterprise payment workflows.
+              Contributed to Visa Verifi payment-dispute workflows, including Compelling Evidence 3.0 capabilities, by building Spring Boot microservices consumed by React frontends and exposing REST and GraphQL APIs.
             </li>
 
             <li>
@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           <p class="experience-stack">
             <strong>Stack:</strong>
-            Java · Spring Boot · Microservices · REST · GraphQL · Kafka ·
+            Java 17 · Spring Boot · Microservices · REST · GraphQL · Kafka ·
             RabbitMQ · Docker · Kubernetes · ELK · Prometheus
           </p>
         </article>
