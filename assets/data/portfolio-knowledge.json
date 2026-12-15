@@ -1,0 +1,200 @@
+{
+  "profile": {
+    "name": "Nabaraj Kandel",
+    "professionalTitle": "Senior Software Engineer",
+    "jobSearch": "Open to remote Senior Java, backend, and software engineering opportunities.",
+    "experienceYears": "Not stated by the assistant until the resume timeline is reconciled. The current portfolio headline says 8+ years, while the public role chronology begins in February 2021."
+  },
+  "experience": [
+    {
+      "company": "Wells Fargo",
+      "employer": "Wells Fargo",
+      "employmentType": "W-2 contract through Apex Systems",
+      "title": "Senior Software Engineer",
+      "dates": "July 2025 – November 2026",
+      "domain": "Enterprise customer and entity-risk workflows",
+      "contributions": [
+        "Owned an Actimize plugin service supporting risk-rating workflows.",
+        "Built Java and Spring Boot microservices and React features for entity-risk workflows.",
+        "Worked across real-time API paths, daily batch processing, Kafka publishing, and SQL/data access.",
+        "Worked in a platform context involving more than 150 million entities.",
+        "Kafka publishing throughput was discussed as exceeding 600 KB per second; do not reinterpret this as message count or end-user transaction throughput.",
+        "Worked with Harness, Liquibase, and Autosys in production release workflows.",
+        "Maintained automated test coverage above 80 percent.",
+        "Used Claude Code as a development assistant for implementation, debugging, test generation, and review support."
+      ],
+      "technologies": [
+        "Java 21",
+        "Spring Boot",
+        "React",
+        "REST APIs",
+        "Kafka",
+        "SQL",
+        "Harness",
+        "Liquibase",
+        "Autosys",
+        "Claude Code"
+      ],
+      "publicDisclosure": "Describe the business domain and Nabaraj's contributions at a high level. Do not expose internal architecture, customer information, proprietary rules, or non-public system details."
+    },
+    {
+      "company": "Visa",
+      "title": "Senior Software Engineer",
+      "dates": "February 2022 – January 2025",
+      "project": "Visa Verifi / Compelling Evidence 3.0 (CE 3.0)",
+      "domain": "Payment disputes and compelling evidence workflows",
+      "contributions": [
+        "Worked on the Compelling Evidence 3.0 payment-dispute initiative.",
+        "Developed Spring Boot microservices and REST APIs.",
+        "Worked on React integration, CRUD operations, and merchant search/filter functionality.",
+        "Contributed to Java 11-to-17 modernization.",
+        "Worked with Kafka and RabbitMQ messaging, REST and GraphQL integration, Docker/Kubernetes, CI/CD, and observability.",
+        "Participated in RHEL 8 server upgrade work."
+      ],
+      "technologies": [
+        "Java 11",
+        "Java 17",
+        "Spring Boot",
+        "React",
+        "REST",
+        "GraphQL",
+        "Kafka",
+        "RabbitMQ",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "GitHub Actions",
+        "ELK",
+        "Prometheus"
+      ],
+      "publicDisclosure": "Describe payment-dispute capabilities and Nabaraj's role at a high level. Do not claim ownership of the full CE 3.0 platform."
+    },
+    {
+      "company": "Ondas Networks",
+      "title": "Java Engineer",
+      "dates": "February 2021 – February 2022",
+      "contributions": [
+        "Worked on Java and Spring Boot services.",
+        "Worked with Spring WebFlux, OAuth2/SAML, logging, and monitoring."
+      ],
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "Spring WebFlux",
+        "OAuth2",
+        "SAML",
+        "Logging",
+        "Monitoring"
+      ]
+    }
+  ],
+  "skills": {
+    "backend": [
+      "Java 8/11/17/21",
+      "Spring Boot",
+      "Spring Cloud",
+      "Spring WebFlux",
+      "REST",
+      "GraphQL"
+    ],
+    "distributedSystems": [
+      "Microservices",
+      "Kafka",
+      "RabbitMQ",
+      "Event-driven integration"
+    ],
+    "cloudDelivery": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Jenkins",
+      "GitHub Actions",
+      "Harness",
+      "Liquibase",
+      "Autosys"
+    ],
+    "data": [
+      "PostgreSQL",
+      "MySQL",
+      "SQL Server",
+      "MongoDB",
+      "Redis",
+      "Cassandra",
+      "Elasticsearch"
+    ],
+    "frontend": [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "Angular",
+      "HTML",
+      "CSS"
+    ],
+    "qualityObservability": [
+      "JUnit",
+      "Mockito",
+      "SonarQube",
+      "ELK",
+      "Splunk",
+      "Prometheus",
+      "Grafana"
+    ],
+    "aiDevelopment": [
+      "OpenAI",
+      "Claude Code",
+      "GitHub Copilot",
+      "Cursor",
+      "LLM-assisted development"
+    ]
+  },
+  "projects": [
+    {
+      "name": "TradingWise",
+      "type": "Independent product",
+      "status": "Live beta",
+      "liveUrl": "https://tradingwise.dev/",
+      "description": "A full-stack web product for stock and options cost-recovery planning, risk-based position sizing, scenario analysis, saved positions, multi-leg plans, and price/plan monitoring.",
+      "architecture": {
+        "frontend": "Static HTML, CSS, and JavaScript pages.",
+        "backend": "Java 17 lightweight HTTP server using the JDK HTTP Server API; it is not a Spring Boot application.",
+        "persistence": "SQLite via JDBC.",
+        "buildAndTest": [
+          "Maven",
+          "JUnit 5",
+          "Docker",
+          "GitHub Actions"
+        ]
+      },
+      "integrations": [
+        "Optional Finnhub market quotes",
+        "Optional OpenAI or Anthropic explanations",
+        "Stripe billing",
+        "Resend email"
+      ],
+      "engineeringPrinciples": [
+        "Java computes; AI explains.",
+        "Scenario values are computed by deterministic Java logic before the LLM receives facts to explain.",
+        "NumberGuard validates numeric claims in AI-generated explanations against the computed fact set.",
+        "Natural-language plan parsing creates structured intent; Java validates it and the user reviews the proposed plan before saving."
+      ],
+      "publicSourceRepository": "Private; do not expose a GitHub source link.",
+      "caution": "Describe as a live beta, not as a mature production financial platform. Do not provide investment advice or claim trading returns."
+    }
+  ],
+  "navigation": {
+    "experience": "/#experience",
+    "employerCaseStudies": "/#architecture",
+    "productionEngineeringStories": "/#production-stories",
+    "projects": "/#projects",
+    "resume": "/#resume",
+    "contact": "/#contact",
+    "linkedin": "https://www.linkedin.com/in/nabaraj-kandel/",
+    "tradingWise": "https://tradingwise.dev/"
+  },
+  "knownGaps": [
+    "Do not state a precise total-years-of-experience figure until the current 8+ year headline and detailed role chronology have been reconciled.",
+    "No salary, work authorization, immigration, or sponsorship details are included in the public assistant knowledge.",
+    "No performance-improvement percentages or uptime claims are verified.",
+    "Do not mention or describe the separate Agentic Software Engineering assignment repository; it has an internal/confidentiality warning."
+  ]
+}
