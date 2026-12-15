@@ -62,8 +62,8 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
       <div class="numbers-v2" aria-label="Portfolio highlights">
         <div class="number-item"><div class="number-value">8+</div><div class="number-label">Years Experience</div><div class="number-note">Software engineering</div></div>
-        <div class="number-item"><div class="number-value">3</div><div class="number-label">Enterprise Teams</div><div class="number-note">Wells Fargo · Visa · Ondas Networks</div></div>
-        <div class="number-item"><div class="number-value">7</div><div class="number-label">Specialized Agents</div><div class="number-note">Coordinated in the engineering orchestration project</div></div>
+        <div class="number-item"><div class="number-value">3</div><div class="number-label">Companies</div><div class="number-note">Wells Fargo · Visa · Ondas Networks</div></div>
+        <div class="number-item"><div class="number-value">25+</div><div class="number-label">Technologies</div><div class="number-note">Across backend, cloud, data, frontend, and AI</div></div>
       </div>`;
     about.parentNode.insertBefore(section, about.nextSibling);
     activateIfVisible(section);
@@ -113,6 +113,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     addCategory("Featured technical credentials", professional);
     addCategory("Personal achievements", achievements);
+    section.querySelectorAll(".beyond-tech .certificate-card").forEach(card => {
+      if (/California Income Tax Course/i.test(card.textContent)) card.remove();
+    });
     section.dataset.organized = "true";
     activateIfVisible(section);
   }
