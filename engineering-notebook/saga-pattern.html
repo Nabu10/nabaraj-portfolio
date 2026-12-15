@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distributed transactions with the Saga pattern | Nabaraj Kandel — Engineering Notebook</title>
+  <meta name="description" content="An overview of orchestration, choreography, compensation, idempotency, and reliable distributed workflows.">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <header class="note-header">
+    <div class="note-header-inner">
+      <a class="note-brand" href="../index.html">NABARAJ<span>.</span>DEV</a>
+      <nav class="note-nav" aria-label="Article navigation">
+        <a href="../index.html">Portfolio</a>
+        <a href="index.html">Notebook</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="note-wrap">
+    <div class="note-breadcrumb"><a href="../index.html">Portfolio</a> / <a href="index.html">Engineering Notebook</a> / Distributed transactions with the Saga pattern</div>
+    <p class="note-kicker">MICROSERVICES / DISTRIBUTED TRANSACTIONS</p>
+<h1 class="note-title">Distributed transactions with the Saga pattern.</h1>
+<p class="note-deck">When a business operation spans independent services, a single database transaction cannot usually protect the entire workflow. Saga models the operation as a sequence of local transactions with explicit recovery or compensation when a later step fails.</p>
+<div class="note-meta"><span class="note-tag">Microservices</span><span class="note-tag">Saga</span><span class="note-tag">Outbox</span><span class="note-tag">Idempotency</span></div>
+<div class="note-callout"><strong>Core idea:</strong> a Saga does not make a distributed workflow atomic. It makes progress, failure, and compensation explicit.</div>
+<section class="note-content">
+<h2>1. Why a local transaction is not enough</h2>
+<p>Imagine an order workflow that touches an order service, inventory service, and payment service. Each service owns its own data and commits independently. A database transaction in the order service cannot roll back a successful charge in the payment service or release inventory held by another service.</p>
+<div class="note-diagram"><span>Create order</span><span>Reserve stock</span><span>Charge payment</span><span>Confirm order</span></div>
+<p>A Saga coordinates those local commits. If a later step fails, the workflow runs compensating actions for steps that already succeeded. Compensation is a new business operation, not a time machine: a refund may reverse a charge financially, but it does not erase the fact that the original charge occurred.</p>
+<h2>2. Orchestration vs. choreography</h2>
+<h3>Orchestration</h3>
+<p>A central coordinator owns the workflow state and tells each participant what to do next. This makes the sequence, timeout policy, and recovery path easier to inspect in one place. The trade-off is that the orchestrator becomes an important component that must be highly available and carefully versioned.</p>
+<h3>Choreography</h3>
+<p>Services react to events and publish the next event when their local work completes. This can reduce central coupling, but the workflow is distributed across handlers. Understanding the full process, detecting missing transitions, and changing the sequence can become harder as the number of participants grows.</p>
+<h2>3. Define the happy path and compensation path</h2>
+<p>For an illustrative order:</p>
+<ol>
+<li>Create an order in a pending state.</li>
+<li>Reserve inventory.</li>
+<li>Authorize or capture payment.</li>
+<li>Confirm the order.</li>
+</ol>
+<p>If payment fails after inventory reservation, the compensation might release the reservation and mark the order as failed. If order confirmation fails after a payment capture, the system may need to issue a refund or create a manual-review state. The exact compensation depends on the business semantics and external partner guarantees.</p>
+<h2>4. Make every step safe to retry</h2>
+<p>Messages can be duplicated, delayed, reordered, or delivered after a timeout. Each command should carry a stable workflow ID and step ID. Consumers should be idempotent, and state transitions should reject invalid or stale transitions. Store the result of a completed step so a repeated command can return the prior outcome instead of repeating the side effect.</p>
+<h2>5. Use an outbox and inbox where appropriate</h2>
+<p>The outbox pattern makes a service's database update and event publication intent atomic by storing both in one local transaction. The publisher later sends the event. The receiving service can use an inbox or processed-message record to avoid applying the same event twice. These patterns do not remove all operational complexity, but they close a common gap between database commits and message delivery.</p>
+<h2>6. Treat timeouts and observability as first-class design</h2>
+<ul>
+<li>Define timeout budgets for every participant and the overall workflow.</li>
+<li>Record a correlation ID, workflow ID, step status, attempt count, and last failure reason.</li>
+<li>Expose in-progress, completed, compensated, and needs-intervention states.</li>
+<li>Alert on workflows stuck beyond their expected duration, not only on HTTP errors.</li>
+<li>Provide safe operator actions for retry, cancel, or manual resolution with an audit trail.</li>
+</ul>
+<h2>7. Choose the simplest coordination model that fits</h2>
+<p>A Saga is not automatically the right answer for every multi-service call. If the business operation can be owned by one service and one database, a local transaction is simpler. Use a Saga when the business workflow genuinely spans independently owned services and can tolerate eventual consistency plus compensating actions.</p>
+<p class="note-boundary">This is a general microservices design note. It is not a claim that a specific Saga implementation was used at Wells Fargo, Visa, or another employer.</p>
+</section>
+    <nav class="note-next" aria-label="More engineering notes">
+      <a href="java-modernization.html">← Previous note</a>
+      <a href="index.html">Next note →</a>
+    </nav>
+  </main>
+  <footer class="note-footer">Nabaraj Kandel · Engineering Notebook · <a href="../index.html">Back to portfolio</a></footer>
+</body>
+</html>

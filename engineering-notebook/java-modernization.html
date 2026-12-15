@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modernizing Java services safely | Nabaraj Kandel — Engineering Notebook</title>
+  <meta name="description" content="A release-minded guide to Java runtime upgrades, dependency compatibility, testing, and platform migration.">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <header class="note-header">
+    <div class="note-header-inner">
+      <a class="note-brand" href="../index.html">NABARAJ<span>.</span>DEV</a>
+      <nav class="note-nav" aria-label="Article navigation">
+        <a href="../index.html">Portfolio</a>
+        <a href="index.html">Notebook</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="note-wrap">
+    <div class="note-breadcrumb"><a href="../index.html">Portfolio</a> / <a href="index.html">Engineering Notebook</a> / Modernizing Java services safely</div>
+    <p class="note-kicker">JAVA / PLATFORM ENGINEERING</p>
+<h1 class="note-title">Modernizing Java services safely.</h1>
+<p class="note-deck">A Java upgrade is not just a compiler setting. It changes the runtime contract between the application, its dependencies, the operating system, and the deployment environment. The safest migrations make those contracts visible before the rollout.</p>
+<div class="note-meta"><span class="note-tag">Java 11 → 17</span><span class="note-tag">JVM</span><span class="note-tag">RHEL</span><span class="note-tag">CI/CD</span></div>
+<div class="note-callout"><strong>Core idea:</strong> treat a runtime migration as a compatibility and operations project, not a one-line version bump.</div>
+<section class="note-content">
+<h2>1. Inventory the complete runtime</h2>
+<p>Start with the full execution environment: JDK, build plugins, framework versions, libraries, agents, JVM flags, container base image, operating-system packages, certificates, and external clients. A project can compile successfully and still fail at runtime because of a native library, TLS default, reflective access, or startup configuration.</p>
+<ul>
+<li>Record the source and target JDK versions and the actual production runtime.</li>
+<li>Identify unsupported APIs, removed modules, deprecated flags, and dependency constraints.</li>
+<li>Check framework and plugin compatibility before changing several major components together.</li>
+<li>Capture current startup time, memory, CPU, latency, error rate, and garbage-collection behavior as a comparison baseline.</li>
+</ul>
+<h2>2. Move the build and runtime deliberately</h2>
+<p>Set the compiler release explicitly and make local development, CI, containers, and production use a consistent JDK distribution and version. Avoid accidental compilation against a newer local JDK when the deployment target is older.</p>
+<pre><code>&lt;properties&gt;
+    &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt;
+    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+&lt;/properties&gt;</code></pre>
+<p>Keep the dependency graph visible. Upgrade framework and library versions in controlled groups, review transitive changes, and avoid combining unrelated refactors with the runtime migration. Smaller changes make failures easier to isolate and rollback.</p>
+<h2>3. Test behavior, not just compilation</h2>
+<p>Run unit tests, integration tests, and contract tests around the application's most important boundaries: HTTP APIs, serialization, persistence, messaging, authentication, scheduled work, and external service clients. Add regression cases for behavior that previously depended on JDK or operating-system defaults.</p>
+<p>Compare performance under representative load. A migration can change garbage collection, thread scheduling, TLS negotiation, DNS behavior, or memory ergonomics. The right outcome is not merely “the service starts”; it is that the service behaves within its agreed operational envelope.</p>
+<h2>4. Include operating-system and container changes</h2>
+<p>When the Java upgrade coincides with a RHEL or container-base-image upgrade, validate both layers. Check package availability, system certificates, timezone data, locale, file permissions, process limits, DNS, network policies, and startup scripts. Keep the OS and JVM change separately traceable where practical so an incident can be isolated to the correct layer.</p>
+<h2>5. Release with evidence and a rollback path</h2>
+<div class="note-diagram"><span>Build &amp; scan</span><span>Integration tests</span><span>Staged rollout</span><span>Observe &amp; compare</span></div>
+<p>Deploy first to a representative lower environment. Run smoke tests, compare logs and metrics to the baseline, and verify critical downstream integrations. Use staged rollout where the platform supports it. Define rollback criteria before deployment: startup failures, error-rate spikes, latency regression, resource saturation, or integration failures.</p>
+<h2>6. Close the loop</h2>
+<p>Update runbooks, container definitions, build pipelines, local developer setup, and operational dashboards. Record what changed and how the team will recognize a regression. A modernization is complete when the service can be built, deployed, operated, and recovered using the new baseline—not merely when the pull request is merged.</p>
+<p class="note-boundary">Experience connection: my Visa work included Java 11-to-17 modernization and RHEL 8 server upgrade work. This article is a generalized migration checklist, not a reproduction of a proprietary migration runbook.</p>
+</section>
+    <nav class="note-next" aria-label="More engineering notes">
+      <a href="kafka-consumer-reliability.html">← Previous note</a>
+      <a href="saga-pattern.html">Next note →</a>
+    </nav>
+  </main>
+  <footer class="note-footer">Nabaraj Kandel · Engineering Notebook · <a href="../index.html">Back to portfolio</a></footer>
+</body>
+</html>
