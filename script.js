@@ -1408,8 +1408,10 @@ document.addEventListener("DOMContentLoaded", function () {
         ? "msg user"
         : "msg ai";
 
-    div.innerHTML =
-      `<strong>${role === "user" ? "You" : "AI"}:</strong> ${text}`;
+    const label = document.createElement("strong");
+    label.textContent = role === "user" ? "You:" : "AI:";
+    const message = document.createTextNode(` ${String(text ?? "")}`);
+    div.append(label, message);
 
     chatMessages.appendChild(div);
 
@@ -1426,18 +1428,20 @@ document.addEventListener("DOMContentLoaded", function () {
     speed = 14
   ) {
 
-    let idx = 0;
+    const label = document.createElement("strong");
+    label.textContent = "AI:";
+    const output = document.createElement("span");
+    output.textContent = " ";
+    element.replaceChildren(label, output);
 
-    element.innerHTML =
-      `<strong>AI:</strong> `;
+    let idx = 0;
+    const safeText = String(fullText ?? "");
 
     function step() {
+      idx = Math.min(idx + 1, safeText.length);
+      output.textContent = ` ${safeText.slice(0, idx)}`;
 
-      if (idx < fullText.length) {
-
-        element.innerHTML +=
-          fullText.charAt(idx++);
-
+      if (idx < safeText.length) {
         setTimeout(step, speed);
       }
     }
@@ -1553,8 +1557,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     aiDiv.className = "msg ai";
 
-    aiDiv.innerHTML =
-      `<strong>AI:</strong> ...`;
+    const aiLabel = document.createElement("strong");
+    aiLabel.textContent = "AI:";
+    aiDiv.append(aiLabel, document.createTextNode(" ..."));
 
     chatMessages.appendChild(aiDiv);
 
@@ -1639,12 +1644,13 @@ document.addEventListener("DOMContentLoaded", function () {
           "Offline";
       }
 
-      aiDiv.innerHTML = `
-        <strong>AI:</strong>
-        <span style="color:#ff6b6b;">
-          Error connecting to AI.
-        </span>
-      `;
+      aiDiv.replaceChildren();
+      const errorLabel = document.createElement("strong");
+      errorLabel.textContent = "AI:";
+      const errorText = document.createElement("span");
+      errorText.style.color = "#ff6b6b";
+      errorText.textContent = " Error connecting to AI.";
+      aiDiv.append(errorLabel, errorText);
 
     }
 
