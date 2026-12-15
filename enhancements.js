@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="ai-questions" aria-label="Suggested questions">
             <button class="ai-question" type="button" data-question="What technologies does Nabaraj specialize in?">What technologies does Nabaraj specialize in?</button>
             <button class="ai-question" type="button" data-question="Tell me about Nabaraj's Visa experience.">Tell me about the Visa experience.</button>
-            <button class="ai-question" type="button" data-question="Tell me about the Agentic Software Engineering Platform.">Tell me about the agentic engineering platform.</button>
+            <button class="ai-question" type="button" data-question="How does Nabaraj use AI in his engineering workflow?">How does Nabaraj use AI in his engineering workflow?</button>
             <button class="ai-question" type="button" data-question="What has Nabaraj built recently?">What has Nabaraj built recently?</button>
             <button class="ai-question" type="button" data-question="Does Nabaraj have Kubernetes experience?">Does Nabaraj have Kubernetes experience?</button>
             <button class="ai-question" type="button" data-question="What's TradingWise?">What's TradingWise?</button>
@@ -210,7 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <p class="architecture-lead">Reliable systems connect API contracts, business logic, asynchronous messaging, persistence, and observability. This is the end-to-end engineering view I bring to backend platform work.</p>
       </div>
       <div class="architecture-panel">
-        <div class="architecture-flow" role="list" aria-label="Agentic engineering workflow">
+        <div class="architecture-flow" role="list" aria-label="Typical service request lifecycle">
           <div class="architecture-step" role="listitem"><span>01 / REQUEST</span><strong>Client</strong><small>Application or service request</small></div>
           <div class="architecture-arrow" aria-hidden="true">→</div>
           <div class="architecture-step" role="listitem"><span>02 / EDGE</span><strong>API boundary</strong><small>Contracts, validation, security</small></div>
