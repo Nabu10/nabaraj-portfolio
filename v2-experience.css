@@ -80,7 +80,7 @@
 #architecture .architecture-heading h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.8px;margin-bottom:12px}
 #architecture .architecture-lead{color:#aebbd2;line-height:1.8;max-width:760px}
 #architecture .architecture-panel{margin-top:26px;padding:26px;border:1px solid rgba(255,255,255,.11);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:0 18px 50px rgba(0,0,0,.16)}
-#architecture .architecture-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+#architecture .architecture-flow{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:8px;align-items:stretch}
 #architecture .architecture-step{min-width:0;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(4,10,20,.38);display:flex;flex-direction:column;gap:7px}
 #architecture .architecture-step span{font-size:10px;font-weight:700;letter-spacing:1.3px;color:#83aaf3}
 #architecture .architecture-step strong{color:#edf3ff;font-size:15px}
