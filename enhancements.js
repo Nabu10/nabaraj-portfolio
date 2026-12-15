@@ -206,33 +206,174 @@ document.addEventListener("DOMContentLoaded", function () {
     const section = document.createElement("section");
     section.id = "architecture";
     section.className = "section reveal";
-    section.innerHTML = `
-      <div class="architecture-heading">
-        <p class="section-kicker">ENGINEERING ARCHITECTURE</p>
-        <h2>A service is more than its endpoint.</h2>
-        <p class="architecture-lead">Reliable systems connect API contracts, business logic, asynchronous messaging, persistence, and observability. This is the end-to-end engineering view I bring to backend platform work.</p>
-      </div>
-      <div class="architecture-panel">
-        <div class="architecture-flow" role="list" aria-label="Typical service request lifecycle">
-          <div class="architecture-step" role="listitem"><span>01 / REQUEST</span><strong>Client</strong><small>Application or service request</small></div>
-          <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step" role="listitem"><span>02 / EDGE</span><strong>API boundary</strong><small>Contracts, validation, security</small></div>
-          <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step" role="listitem"><span>03 / CORE</span><strong>Service layer</strong><small>Business rules and integration</small></div>
-          <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step architecture-step-emphasis" role="listitem"><span>04 / ASYNC</span><strong>Event stream</strong><small>Kafka, RabbitMQ, decoupled workflows</small></div>
-          <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step" role="listitem"><span>05 / DATA</span><strong>Persistence</strong><small>Relational, document, and cache stores</small></div>
-          <div class="architecture-arrow" aria-hidden="true">→</div>
-          <div class="architecture-step architecture-step-approval" role="listitem"><span>06 / OPERATE</span><strong>Observe & deliver</strong><small>CI/CD, logs, metrics, tracing</small></div>
-        </div>
-        <div class="architecture-principles" aria-label="Engineering principles">
-          <span>API contracts</span><span>Resilience</span><span>Idempotency</span><span>Observability</span><span>Automated delivery</span>
-        </div>
-      </div>`;
+    section.innerHTML = [
+      '<div class="architecture-heading">',
+      '<p class="section-kicker">END-TO-END ENGINEERING</p>',
+      '<h2>From business problem to production-ready systems.</h2>',
+      '<p class="architecture-lead">A practical view of how I contribute across user experiences, APIs, backend services, event-driven workflows, data integration, testing, and production delivery.</p>',
+      '</div>',
+      '<div class="architecture-tech" aria-label="Core technologies">',
+      '<span>Java &amp; Spring Boot</span><span>Kafka &amp; RabbitMQ</span><span>React</span><span>REST &amp; GraphQL</span><span>AWS &amp; Kubernetes</span><span>AI-assisted engineering</span>',
+      '</div>',
+      '<div class="case-study-shell">',
+      '<div class="case-study-tabs" role="tablist" aria-label="Professional case studies">',
+      '<button class="case-study-tab is-active" id="case-tab-wells" type="button" role="tab" aria-selected="true" aria-controls="case-study-panel" data-case="wells">Wells Fargo <span>Customer Risk Platform</span></button>',
+      '<button class="case-study-tab" id="case-tab-visa" type="button" role="tab" aria-selected="false" aria-controls="case-study-panel" data-case="visa" tabindex="-1">Visa <span>Payment Disputes</span></button>',
+      '</div>',
+      '<div class="case-study-layout" id="case-study-panel" role="tabpanel" aria-labelledby="case-tab-wells" tabindex="0">',
+      '<div class="case-study-main" id="case-study-content"></div>',
+      '<aside class="case-study-aside" id="case-study-aside"></aside>',
+      '</div>',
+      '</div>',
+      '<div class="engineering-lifecycle">',
+      '<div class="lifecycle-intro"><p class="section-kicker">ENGINEERING LIFECYCLE</p><h3>From requirements to reliable operations.</h3><p>How the work connects across the delivery lifecycle.</p></div>',
+      '<div class="lifecycle-step"><span>01</span><strong>Understand</strong><small>Clarify business needs and acceptance criteria.</small></div>',
+      '<div class="lifecycle-step"><span>02</span><strong>Design</strong><small>Define APIs, services, data paths, and events.</small></div>',
+      '<div class="lifecycle-step"><span>03</span><strong>Build</strong><small>Implement backend and frontend capabilities.</small></div>',
+      '<div class="lifecycle-step"><span>04</span><strong>Verify</strong><small>Test behavior, integrations, and quality.</small></div>',
+      '<div class="lifecycle-step"><span>05</span><strong>Release &amp; observe</strong><small>Deploy, monitor, and improve reliability.</small></div>',
+      '</div>',
+      '<p class="architecture-disclaimer">Illustrative architecture. System details are generalized to respect employer confidentiality.</p>'
+    ].join("");
+
+    const studies = {
+      wells: {
+        company: "Wells Fargo",
+        title: "Customer-risk platform",
+        description: "Enterprise entity-risk workflows combining a React experience, Java services, real-time APIs, Kafka publishing, and daily batch processing.",
+        stack: ["Java", "Spring Boot", "React", "Kafka", "SQL", "Harness", "Liquibase", "Autosys"],
+        stages: [
+          { label: "01 / EXPERIENCE", title: "React workflows", detail: "Entity-risk screens", notes: ["Entity search and case workflows", "Risk-rating user experience"], tech: "React" },
+          { label: "02 / SERVICES", title: "Java services", detail: "Risk-rating capability", notes: ["Actimize plugin service", "Spring Boot microservices"], tech: "Java · Spring Boot" },
+          { label: "03 / INTEGRATION", title: "APIs", detail: "Real-time processing", notes: ["REST and internal APIs", "Service integrations"], tech: "REST · OAuth 2.0" },
+          { label: "04 / EVENTS", title: "Kafka messaging", detail: "Event publishing", notes: ["Publish events across services", "Asynchronous workflows"], tech: "Kafka" },
+          { label: "05 / DATA", title: "SQL & batch", detail: "Daily processing", notes: ["SQL/data access", "Batch and real-time paths"], tech: "SQL · Batch" },
+          { label: "06 / DELIVERY", title: "Release & quality", detail: "Production workflows", notes: ["Harness, Liquibase, Autosys", "80%+ automated test coverage"], tech: "CI/CD · Testing" }
+        ],
+        contributions: [
+          "Owned an Actimize plugin service supporting risk-rating workflows.",
+          "Built Java/Spring Boot services and React features for entity-risk workflows.",
+          "Worked across real-time API paths, daily batch processing, Kafka publishing, and SQL data access.",
+          "Supported recurring production releases and maintained 80%+ automated test coverage."
+        ],
+        workflowTitle: "AI-assisted development",
+        workflowTool: "Claude Code",
+        workflowSteps: ["Explore", "Implement", "Test", "Review"],
+        workflowNote: "Used as a development assistant for implementation, debugging, test generation, and code-review support. Engineering decisions and final validation remain human-led."
+      },
+      visa: {
+        company: "Visa",
+        title: "Payment-dispute workflows",
+        description: "Payment-dispute capabilities, including Compelling Evidence 3.0, delivered through Spring Boot services, frontend integration, and event-driven communication.",
+        stack: ["Java 17", "Spring Boot", "React", "REST", "GraphQL", "Kafka", "RabbitMQ", "Docker", "Kubernetes", "ELK", "Prometheus"],
+        stages: [
+          { label: "01 / EXPERIENCE", title: "React frontend", detail: "Dispute workflows", notes: ["React user experiences", "Frontend-to-service integration"], tech: "React" },
+          { label: "02 / SERVICES", title: "Java services", detail: "Payment capabilities", notes: ["Spring Boot microservices", "Compelling Evidence 3.0 work"], tech: "Java 17 · Spring Boot" },
+          { label: "03 / API LAYER", title: "API integration", detail: "Service contracts", notes: ["REST endpoints", "GraphQL integration"], tech: "REST · GraphQL" },
+          { label: "04 / EVENTS", title: "Messaging", detail: "Async integration", notes: ["Kafka event workflows", "RabbitMQ messaging"], tech: "Kafka · RabbitMQ" },
+          { label: "05 / DELIVERY", title: "Build & deploy", detail: "Containerized services", notes: ["Jenkins and GitHub Actions", "Docker and Kubernetes"], tech: "CI/CD · Containers" },
+          { label: "06 / OPERATE", title: "Quality & insight", detail: "Service reliability", notes: ["ELK logging and search", "Prometheus monitoring and tuning"], tech: "ELK · Prometheus" }
+        ],
+        contributions: [
+          "Contributed to Visa Verifi payment-dispute workflows, including Compelling Evidence 3.0 capabilities.",
+          "Built Spring Boot microservices consumed by React frontends.",
+          "Integrated REST and GraphQL services and Kafka/RabbitMQ messaging across distributed components.",
+          "Worked with CI/CD automation, Docker/Kubernetes deployments, testing, and observability."
+        ],
+        workflowTitle: "Delivery & reliability",
+        workflowTool: "Engineering practices",
+        workflowSteps: ["Implement", "Integrate", "Test", "Observe"],
+        workflowNote: "Focused on service integration, automated delivery, containerized deployments, logging, metrics, and performance/reliability improvements."
+      }
+    };
+
+    const contentPanel = section.querySelector("#case-study-content");
+    const asidePanel = section.querySelector("#case-study-aside");
+    const tabs = Array.from(section.querySelectorAll(".case-study-tab"));
+    const tabPanel = section.querySelector("#case-study-panel");
+
+    function renderStudy(key) {
+      const study = studies[key];
+      if (!study) return;
+
+      tabPanel.setAttribute("aria-labelledby", "case-tab-" + key);
+
+      const tags = study.stack.map(item => '<span class="case-stack-tag">' + item + '</span>').join("");
+      const stages = study.stages.map(stage =>
+        '<article class="case-stage">' +
+          '<span class="case-stage-label">' + stage.label + '</span>' +
+          '<h4>' + stage.title + '</h4>' +
+          '<p class="case-stage-detail">' + stage.detail + '</p>' +
+          '<ul>' + stage.notes.map(note => '<li>' + note + '</li>').join("") + '</ul>' +
+          '<span class="case-stage-tech">' + stage.tech + '</span>' +
+        '</article>'
+      ).join("");
+      const contributions = study.contributions.map(item => '<li>' + item + '</li>').join("");
+      const workflow = study.workflowSteps.map((item, index) =>
+        '<div class="workflow-step"><span>' + (index + 1) + '</span><strong>' + item + '</strong></div>'
+      ).join('<span class="workflow-arrow" aria-hidden="true">→</span>');
+
+      contentPanel.innerHTML =
+        '<div class="case-heading">' +
+          '<div><p class="case-eyebrow">' + study.company + ' / PROFESSIONAL EXPERIENCE</p>' +
+          '<h3>' + study.title + '</h3><p class="case-description">' + study.description + '</p></div>' +
+          '<span class="case-study-badge">Case study</span>' +
+        '</div>' +
+        '<div class="case-stack" aria-label="Technologies used">' + tags + '</div>' +
+        '<div class="case-workflow-grid">' + stages + '</div>';
+
+      asidePanel.innerHTML =
+        '<section class="case-aside-card">' +
+          '<p class="case-aside-kicker">YOUR CONTRIBUTION</p><h4>Engineering contribution</h4>' +
+          '<ul class="contribution-list">' + contributions + '</ul>' +
+        '</section>' +
+        '<section class="case-aside-card ai-workflow-card">' +
+          '<div class="ai-workflow-heading"><div><p class="case-aside-kicker">' + study.workflowTool + '</p><h4>' + study.workflowTitle + '</h4></div><span class="ai-spark" aria-hidden="true">✦</span></div>' +
+          '<div class="workflow-steps">' + workflow + '</div>' +
+          '<p class="ai-workflow-note">' + study.workflowNote + '</p>' +
+        '</section>';
+    }
+
+    function activateTab(tab) {
+      const key = tab.dataset.case;
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.classList.toggle("is-active", selected);
+        item.setAttribute("aria-selected", selected ? "true" : "false");
+        item.tabIndex = selected ? 0 : -1;
+      });
+      renderStudy(key);
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", event => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = tabs.length - 1;
+        tabs[nextIndex].focus();
+        activateTab(tabs[nextIndex]);
+      });
+    });
+
+    activateTab(tabs[0]);
     projects.after(section);
     activateIfVisible(section);
+
+    const navLinks = document.querySelector(".nav-links");
+    if (navLinks && !navLinks.querySelector('a[href="#architecture"]')) {
+      const item = document.createElement("li");
+      item.innerHTML = '<a href="#architecture">Architecture</a>';
+      const projectsLink = navLinks.querySelector('a[href="#projects"]')?.parentElement;
+      if (projectsLink) projectsLink.after(item);
+      else navLinks.appendChild(item);
+    }
   }
+
   function runEnhancements() {
     insertNumbersSection();
     organizeCertificates();
