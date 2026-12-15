@@ -1,0 +1,75 @@
+name: Portfolio quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install browser test and audit tools
+        run: npm install --no-save --no-package-lock @playwright/test@1.66.0 lighthouse@13.8.0
+
+      - name: Validate HTML structure, unique IDs, local assets, and portfolio data
+        run: node scripts/validate-portfolio.mjs
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check script.js
+          node --check enhancements.js
+          if [ -f assets/js/portfolio-modules.js ]; then node --check assets/js/portfolio-modules.js; fi
+          if [ -d assets/js/portfolio-modules ]; then
+            find assets/js/portfolio-modules -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          fi
+          if [ -f api/chat.js ]; then node --input-type=module --check < api/chat.js; fi
+
+      - name: Install Chromium for Playwright and Lighthouse
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser smoke tests
+        run: npx playwright test
+
+      - name: Run Lighthouse audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          python3 -m http.server 4174 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:4174/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npx lighthouse@13.8.0 http://127.0.0.1:4174/             --only-categories=performance,accessibility,best-practices,seo             --output=json             --output-path=artifacts/lighthouse.json             --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"             --quiet
+
+      - name: Upload browser traces and Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-quality-reports
+          path: |
+            test-results/
+            artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
